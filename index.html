@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05030b" />
+    <meta name="description" content="THE 365 DOORS — A Journey Into The Unknown. A cinematic New Year 2027 3D experience by Priyanshu Singha." />
+    <title>THE 365 DOORS — Happy New Year 2027 | Priyanshu Singha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- Dedicated Cinema Stage (100% viewport normally, or locked 9:16 in vertical recording mode) -->
+      <div id="stage" class="stage">
+        <canvas id="webgl-canvas" aria-label="The 365 Doors 3D Cinematic Experience"></canvas>
+
+        <!-- Post-FX Atmospheric Overlays -->
+        <div class="fx-vignette" aria-hidden="true"></div>
+        <div class="fx-flash" id="fx-flash" aria-hidden="true"></div>
+        <div class="fx-film-grain" aria-hidden="true"></div>
+
+        <!-- Subtle Cinema Letterbox Bars (desktop widescreen only, hidden in 9:16 mode) -->
+        <div class="letterbox letterbox-top" aria-hidden="true"></div>
+        <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+
+        <!-- ============================================================
+             PRE-EXPERIENCE TITLE CURTAIN
+             ============================================================ -->
+        <div id="start-overlay" class="start-overlay">
+          <div class="start-content">
+            <p class="eyebrow">A NEW YEAR 2027 CINEMATIC EXPERIENCE</p>
+            <h1 class="hero-title">
+              <span class="hero-title-main">THE 365 DOORS</span>
+              <span class="hero-title-rule" aria-hidden="true"></span>
+              <span class="hero-title-sub">A JOURNEY INTO THE UNKNOWN</span>
+            </h1>
+            <p class="hero-credit">
+              <span class="hero-credit-label">PRESENTED BY</span>
+              <span class="hero-credit-name">PRIYANSHU SINGHA</span>
+            </p>
+
+            <button id="btn-start" class="btn-cinema btn-start" type="button">
+              <span class="btn-cinema-glow" aria-hidden="true"></span>
+              <span class="btn-cinema-text">START EXPERIENCE</span>
+              <span class="btn-cinema-spark" aria-hidden="true">✦</span>
+            </button>
+
+            <div class="start-options">
+              <button id="btn-start-vertical" class="pill-toggle" type="button" title="Toggle 9:16 Vertical Recording Mode">
+                <span class="pill-icon" aria-hidden="true">▯</span>
+                <span>9:16 REEL</span>
+              </button>
+              <button id="btn-start-audio" class="pill-toggle active" type="button" title="Toggle Audio">
+                <span class="pill-icon" id="start-audio-icon" aria-hidden="true">♪</span>
+                <span id="start-audio-label">SOUND ON</span>
+              </button>
+            </div>
+            <p class="start-hint">Use headphones for the full cinematic score · Best viewed in fullscreen</p>
+          </div>
+        </div>
+
+        <!-- ============================================================
+             STORY TYPOGRAPHY OVERLAYS
+             ============================================================ -->
+        <div id="story-layer" class="story-layer" aria-live="polite">
+          <!-- SCENE 1: THE AWAKENING (0-5s) -->
+          <section id="title-scene-1" class="scene-title scene-1">
+            <p class="line-display line-sm" data-split="chars">WHAT IF...</p>
+            <h2 class="line-display line-lg" data-split="chars">EVERY DAY WAS A NEW DOOR?</h2>
+          </section>
+
+          <!-- SCENE 2: THE INFINITE CORRIDOR (5-12s) -->
+          <section id="title-scene-2" class="scene-title scene-2">
+            <p class="line-display line-kicker" data-split="chars">365 DAYS.</p>
+            <p class="line-display line-mid" data-split="chars">365 DOORS.</p>
+            <h2 class="line-display line-lg shimmer-gold" data-split="chars">365 NEW POSSIBILITIES.</h2>
+          </section>
+
+          <!-- SCENE 3: THE CHOSEN DOOR (12-19s) -->
+          <section id="title-scene-3" class="scene-title scene-3">
+            <p class="line-display line-kicker" data-split="chars">ONE LIFE.</p>
+            <h2 class="line-display line-md" data-split="chars">ONE CHANCE TO MAKE IT<br />EXTRAORDINARY.</h2>
+            <div class="door-cta-wrap" id="door-cta-wrap">
+              <button id="btn-open-door" class="btn-cinema btn-door" type="button">
+                <svg class="cta-ring" viewBox="0 0 260 66" preserveAspectRatio="none" aria-hidden="true">
+                  <rect
+                    id="cta-progress-rect"
+                    x="1.5"
+                    y="1.5"
+                    width="257"
+                    height="63"
+                    rx="31.5"
+                    ry="31.5"
+                    pathLength="100"
+                  />
+                </svg>
+                <span class="btn-cinema-glow" aria-hidden="true"></span>
+                <span class="btn-cinema-text">OPEN YOUR FUTURE</span>
+                <span class="btn-cinema-spark" aria-hidden="true">✦</span>
+              </button>
+              <p class="cta-subhint" id="cta-subhint">TAP TO OPEN · OR LET DESTINY UNLOCK</p>
+            </div>
+          </section>
+
+          <!-- SCENE 4: BEYOND THE DOOR (19-28s) -->
+          <section id="title-scene-4" class="scene-title scene-4">
+            <p class="line-display line-eyebrow-gold" data-split="chars">BEYOND THE THRESHOLD</p>
+            <h2 class="line-display line-lg-light" data-split="chars">YOUR NEXT CHAPTER<br />STARTS HERE...</h2>
+          </section>
+
+          <!-- SCENE 5: THE GRAND FINALE (28-40s+) -->
+          <section id="title-scene-5" class="scene-title scene-5">
+            <div class="finale-top">
+              <p class="line-display finale-eyebrow" data-split="chars">HAPPY NEW YEAR</p>
+              <p class="finale-year-echo" aria-hidden="true">2027</p>
+            </div>
+            <div class="finale-bottom">
+              <p class="finale-quote-1" data-split="chars">365 DOORS. 365 CHANCES.</p>
+              <p class="finale-quote-2" data-split="chars">ONE EXTRAORDINARY JOURNEY.</p>
+              <div class="finale-divider" aria-hidden="true"></div>
+              <div class="finale-signature">
+                <p class="sig-label">WITH LOVE &amp; BEST WISHES</p>
+                <p class="sig-name">PRIYANSHU SINGHA <span class="sig-spark">✨</span></p>
+              </div>
+              <div class="finale-actions" id="finale-actions">
+                <button id="btn-replay-finale" class="pill-action" type="button">
+                  <span aria-hidden="true">↻</span>
+                  <span>REPLAY JOURNEY</span>
+                </button>
+                <button id="btn-reel-finale" class="pill-action" type="button">
+                  <span aria-hidden="true">▯</span>
+                  <span>9:16 RECORD MODE</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Minimal Floating Controls HUD (hidden in clean 9:16 recording mode until hover) -->
+        <nav id="hud-controls" class="hud-controls" aria-label="Experience Controls">
+          <button id="btn-mute" class="hud-btn" type="button" title="Mute / Unmute" aria-label="Toggle audio mute">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <button id="btn-vertical" class="hud-btn hud-btn-label" type="button" title="Toggle 9:16 Vertical Recording Mode" aria-label="Toggle 9:16 vertical mode">
+            <span>9:16</span>
+          </button>
+
+          <button id="btn-replay" class="hud-btn" type="button" title="Replay Experience" aria-label="Replay experience">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <polyline points="3 3 3 8 8 8"></polyline>
+            </svg>
+          </button>
+
+          <button id="btn-fullscreen" class="hud-btn" type="button" title="Toggle Fullscreen" aria-label="Toggle fullscreen">
+            <svg id="icon-fs-enter" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <svg id="icon-fs-exit" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <polyline points="4 14 10 14 10 20"></polyline>
+              <polyline points="20 10 14 10 14 4"></polyline>
+              <line x1="14" y1="10" x2="21" y2="3"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </nav>
+
+        <!-- Minimal Vertical Mode Badge (fades out after 2s so screen recording is clean) -->
+        <div id="reel-badge" class="reel-badge" aria-hidden="true">9:16 RECORDING MODE · ESC OR TAP CORNER TO EXIT</div>
+
+        <!-- Subtle Scene Progress Hairline -->
+        <div class="progress-rail" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- External Exit Pill (only visible on desktop outside 9:16 frame when recording mode is on) -->
+      <button id="btn-exit-reel" class="btn-exit-reel" type="button" aria-label="Exit 9:16 Recording Mode">
+        EXIT 9:16 MODE
+      </button>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
